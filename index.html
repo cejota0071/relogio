@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Task Timer - Gerenciador Futurístico</title>
+    <link rel="stylesheet" href="./css/main-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Container Principal -->
+    <div class="container">
+        
+        <!-- Cabeçalho -->
+        <header class="header">
+            <h1><i class="fas fa-clock"></i> NEON TASK TIMER</h1>
+            <p class="subtitle">Gerencie tarefas com estilo futurístico</p>
+        </header>
+
+        <!-- Área do Relógio Circular com Barra de Progresso -->
+        <div class="clock-section">
+            <div class="clock-wrapper">
+                <!-- Relógio Circular -->
+                <div class="circular-clock">
+                    <div class="clock-face">
+                        <div class="time-display">
+                            <div class="hours-minutes">00:00</div>
+                            <div class="seconds">00</div>
+                        </div>
+                        <div class="task-name">Nenhuma Tarefa</div>
+                    </div>
+                    
+                    <!-- Barra de Progresso Circular SVG -->
+                    <svg class="progress-ring" width="300" height="300">
+                        <circle class="progress-ring-background" cx="150" cy="150" r="130"/>
+                        <circle class="progress-ring-fill" cx="150" cy="150" r="130"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Controles do Timer -->
+            <div class="timer-controls">
+                <button id="startTimer" class="btn-neon start">
+                    <i class="fas fa-play"></i> Iniciar
+                </button>
+                <button id="pauseTimer" class="btn-neon pause">
+                    <i class="fas fa-pause"></i> Pausar
+                </button>
+                <button id="resetTimer" class="btn-neon reset">
+                    <i class="fas fa-redo"></i> Reiniciar
+                </button>
+            </div>
+        </div>
+
+        <!-- Formulário de Nova Tarefa -->
+        <div class="task-form-section">
+            <h2><i class="fas fa-plus-circle"></i> Nova Tarefa</h2>
+            <form id="taskForm" class="neon-form">
+                <div class="form-group">
+                    <input type="text" id="taskName" placeholder="Nome da Tarefa" required>
+                </div>
+                
+                <div class="time-inputs">
+                    <div class="form-group">
+                        <label><i class="fas fa-hourglass-start"></i> Horas</label>
+                        <input type="number" id="taskHours" min="0" value="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-hourglass-half"></i> Minutos</label>
+                        <input type="number" id="taskMinutes" min="0" max="59" value="25">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-hourglass-end"></i> Segundos</label>
+                        <input type="number" id="taskSeconds" min="0" max="59" value="0">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-neon add-task">
+                    <i class="fas fa-plus"></i> Adicionar Tarefa
+                </button>
+            </form>
+        </div>
+
+        <!-- Lista de Tarefas -->
+        <div class="tasks-section">
+            <h2><i class="fas fa-tasks"></i> Tarefas do Dia</h2>
+            <div id="tasksList" class="tasks-list">
+                <!-- Tarefas serão inseridas aqui via JS -->
+            </div>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <h3><i class="fas fa-clock"></i> Tempo Total</h3>
+                <div class="stat-value" id="totalTime">00:00:00</div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-check-circle"></i> Concluídas</h3>
+                <div class="stat-value" id="completedTasks">0</div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-chart-line"></i> Produtividade</h3>
+                <div class="stat-value" id="productivity">0%</div>
+            </div>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="actions-section">
+            <button id="openTimer" class="btn-neon timer">
+                <i class="fas fa-clock"></i> ⏱️ Abrir Timer
+            </button>
+            <button id="openReport" class="btn-neon report">
+                <i class="fas fa-chart-bar"></i> Ver Relatório
+            </button>
+            <button id="clearData" class="btn-neon clear">
+                <i class="fas fa-trash"></i> Limpar Dados
+            </button>
+            <button id="themeToggle" class="btn-neon theme">
+                <i class="fas fa-palette"></i> Tema
+            </button>
+        </div>
+
+        <!-- Modal de Relatório -->
+        <div id="reportModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2><i class="fas fa-chart-pie"></i> Relatório de Produtividade</h2>
+                
+                <div class="report-filters">
+                    <select id="reportPeriod">
+                        <option value="today">Hoje</option>
+                        <option value="week">Esta Semana</option>
+                        <option value="month">Este Mês</option>
+                    </select>
+                </div>
+
+                <div class="charts-container">
+                    <canvas id="timeChart"></canvas>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+                <div class="report-summary">
+                    <h3>Resumo</h3>
+                    <div id="summaryStats"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Timer -->
+        <div id="timerModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2><i class="fas fa-clock"></i> Timer Ativo</h2>
+                <div id="timerDisplay">00:00:00</div>
+                <div id="activeTaskLabel">Nenhuma tarefa ativa</div>
+            </div>
+        </div>
+
+        <!-- Notificações -->
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script src="./js/script.js"></script>
+    <script src="./js/chart.js"></script>
+</body>
+</html>

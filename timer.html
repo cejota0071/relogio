@@ -1,0 +1,414 @@
+<html lang="pt-br"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relógio Digital - Contagem de Segundos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #4cc9f0;
+            text-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #a9b7c6;
+        }
+        
+        .clock-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .clock {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 30px 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #4cc9f0;
+        }
+        
+        .time {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .time-value {
+            font-size: 5rem;
+            font-weight: 700;
+            min-width: 120px;
+            height: 140px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(30, 30, 46, 0.9);
+            border-radius: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .seconds {
+            color: #f72585;
+            text-shadow: 0 0 15px rgba(247, 37, 133, 0.7);
+            border: 2px solid #f72585;
+            animation: pulse 1s infinite;
+        }
+        
+        .time-label {
+            font-size: 1.2rem;
+            color: #a9b7c6;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .separator {
+            font-size: 5rem;
+            font-weight: 700;
+            color: #4cc9f0;
+            display: flex;
+            align-items: center;
+            height: 140px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 180px;
+            border: 1px solid rgba(76, 201, 240, 0.3);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4cc9f0;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #a9b7c6;
+        }
+        
+        .controls {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        #themeToggle {
+            background: #4361ee;
+            color: white;
+        }
+        
+        #formatToggle {
+            background: #f72585;
+            color: white;
+        }
+        
+        #resetCounter {
+            background: #4cc9f0;
+            color: #1a1a2e;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #a9b7c6;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        
+        /* Modo claro */
+        .light-mode {
+            background: linear-gradient(135deg, #e0e5ec, #c8d0e7);
+            color: #2d3748;
+        }
+        
+        .light-mode .clock {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #4361ee;
+            color: #2d3748;
+        }
+        
+        .light-mode .time-value {
+            background: rgba(224, 229, 236, 0.9);
+            color: #2d3748;
+        }
+        
+        .light-mode .seconds {
+            border-color: #f72585;
+        }
+        
+        .light-mode .stat-box {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: rgba(67, 97, 238, 0.3);
+            color: #2d3748;
+        }
+        
+        .light-mode .stat-value {
+            color: #4361ee;
+        }
+        
+        .light-mode .stat-label {
+            color: #4a5568;
+        }
+        
+        .light-mode .footer {
+            color: #4a5568;
+        }
+        
+        @media (max-width: 768px) {
+            .time {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .separator {
+                display: none;
+            }
+            
+            .time-value {
+                font-size: 4rem;
+                min-width: 100px;
+                height: 110px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat-box {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⏱️ Relógio de Segundos</h1>
+        <p class="subtitle">Contagem precisa de horas, minutos e segundos em tempo real</p>
+        
+        <div class="clock-container">
+            <div class="clock" style="transform: scale(1); opacity: 1;">
+                <div class="time">
+                    <div class="time-unit">
+                        <div class="time-value" id="hours" data-ampm="">22</div>
+                        <div class="time-label">Horas</div>
+                    </div>
+                    
+                    <div class="separator">:</div>
+                    
+                    <div class="time-unit">
+                        <div class="time-value" id="minutes">05</div>
+                        <div class="time-label">Minutos</div>
+                    </div>
+                    
+                    <div class="separator">:</div>
+                    
+                    <div class="time-unit">
+                        <div class="time-value seconds" id="seconds" style="transform: scale(1);">29</div>
+                        <div class="time-label">Segundos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value" id="totalSeconds">79.529</div>
+                <div class="stat-label">Segundos Totais Hoje</div>
+            </div>
+            
+            <div class="stat-box">
+                <div class="stat-value" id="percentDay">92.05%</div>
+                <div class="stat-label">Do Dia Decorrido</div>
+            </div>
+            
+            <div class="stat-box">
+                <div class="stat-value" id="secondsCounter">41</div>
+                <div class="stat-label">Contador de Segundos</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="themeToggle">🌙 Alternar Tema</button>
+            <button id="formatToggle">🕐 Formato 12/24h</button>
+            <button id="resetCounter">🔄 Zerar Contador</button>
+        </div>
+        
+        <div class="footer">
+            <p>Atualizado em tempo real | Desenvolvido com HTML, CSS e JavaScript</p>
+        </div>
+    </div>
+
+    <script>
+        // Elementos do DOM
+        const hoursElement = document.getElementById('hours');
+        const minutesElement = document.getElementById('minutes');
+        const secondsElement = document.getElementById('seconds');
+        const totalSecondsElement = document.getElementById('totalSeconds');
+        const percentDayElement = document.getElementById('percentDay');
+        const secondsCounterElement = document.getElementById('secondsCounter');
+        const themeToggle = document.getElementById('themeToggle');
+        const formatToggle = document.getElementById('formatToggle');
+        const resetCounter = document.getElementById('resetCounter');
+        
+        // Variáveis de estado
+        let is24HourFormat = true;
+        let counterStartTime = new Date();
+        let counterSeconds = 0;
+        
+        // Atualizar o relógio
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            
+            // Formatar para 12h se necessário
+            if (!is24HourFormat) {
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12 || 12;
+                // Adicionar AM/PM ao elemento de horas
+                hoursElement.dataset.ampm = ampm;
+            } else {
+                hoursElement.dataset.ampm = '';
+            }
+            
+            // Atualizar elementos com dois dígitos
+            hoursElement.textContent = hours.toString().padStart(2, '0');
+            minutesElement.textContent = minutes.toString().padStart(2, '0');
+            secondsElement.textContent = seconds.toString().padStart(2, '0');
+            
+            // Calcular segundos totais desde o início do dia
+            const secondsSinceMidnight = hours * 3600 + minutes * 60 + seconds;
+            totalSecondsElement.textContent = secondsSinceMidnight.toLocaleString();
+            
+            // Calcular percentual do dia decorrido
+            const percentOfDay = ((secondsSinceMidnight / 86400) * 100).toFixed(2);
+            percentDayElement.textContent = `${percentOfDay}%`;
+            
+            // Atualizar contador de segundos
+            const nowTime = new Date();
+            counterSeconds = Math.floor((nowTime - counterStartTime) / 1000);
+            secondsCounterElement.textContent = counterSeconds.toLocaleString();
+            
+            // Adicionar efeito visual no segundo
+            secondsElement.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                secondsElement.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        // Alternar tema claro/escuro
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            themeToggle.textContent = document.body.classList.contains('light-mode') 
+                ? '🌙 Tema Escuro' 
+                : '☀️ Tema Claro';
+        });
+        
+        // Alternar formato 12h/24h
+        formatToggle.addEventListener('click', () => {
+            is24HourFormat = !is24HourFormat;
+            formatToggle.textContent = is24HourFormat 
+                ? '🕐 Formato 12h' 
+                : '🕐 Formato 24h';
+            updateClock();
+        });
+        
+        // Zerar contador de segundos
+        resetCounter.addEventListener('click', () => {
+            counterStartTime = new Date();
+            counterSeconds = 0;
+            secondsCounterElement.textContent = '0';
+            
+            // Feedback visual
+            resetCounter.textContent = '✅ Contador Zerado!';
+            setTimeout(() => {
+                resetCounter.textContent = '🔄 Zerar Contador';
+            }, 1500);
+        });
+        
+        // Inicializar
+        updateClock();
+        
+        // Atualizar a cada segundo
+        setInterval(updateClock, 1000);
+        
+        // Adicionar animação inicial
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.clock').style.transform = 'scale(1)';
+                document.querySelector('.clock').style.opacity = '1';
+            }, 100);
+        });
+    </script>
+
+
+</body></html>
